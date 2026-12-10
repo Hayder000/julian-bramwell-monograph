@@ -281,7 +281,7 @@ export function InquiryBuilder({ demoEmail, copy }: InquiryBuilderProps) {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="submit"
-            className="inline-flex min-h-[48px] items-center gap-2 border border-ink bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="inline-flex min-h-[48px] items-center gap-2 border border-accent bg-accent px-6 py-3 text-sm font-medium text-paper transition-colors hover:border-ink hover:bg-ink"
           >
             <span>{copy.prepareDraft}</span>
             <DirectionalArrow />
@@ -305,19 +305,19 @@ export function InquiryBuilder({ demoEmail, copy }: InquiryBuilderProps) {
           </pre>
           <div className="flex flex-wrap gap-3">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 border border-ink bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:border-accent hover:bg-accent"
+              href={mailtoUrl}
+              className="inline-flex min-h-[48px] items-center gap-2 border border-accent bg-accent px-5 py-3 text-sm font-medium text-paper transition-colors hover:border-ink hover:bg-ink"
             >
-              <span>{copy.openWhatsapp}</span>
+              <span>{copy.openMailto}</span>
               <DirectionalArrow />
             </a>
             <a
-              href={mailtoUrl}
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[48px] items-center gap-2 border border-ink/40 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              <span>{copy.openMailto}</span>
+              <span>{copy.openWhatsapp}</span>
             </a>
           </div>
         </div>

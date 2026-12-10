@@ -86,9 +86,14 @@ export function CorrespondenceDesk({ locale, copy }: CorrespondenceDeskProps) {
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="space-y-8 lg:col-span-5">
           <div className="border-b border-rule pb-8">
-            <p className="editorial-kicker">{copy.directDeskTitle}</p>
-            <p className="font-archival-mono mt-3 text-lg text-ink">
-              <bdi dir="ltr">{copy.demoEmail}</bdi>
+            <p className="editorial-kicker text-accent">{copy.directDeskTitle}</p>
+            <p className="font-archival-mono mt-1 text-lg text-ink">
+              <a
+                href={`mailto:${copy.demoEmail}`}
+                className="inline-flex min-h-[44px] items-center underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent"
+              >
+                <bdi dir="ltr">{copy.demoEmail}</bdi>
+              </a>
             </p>
             <p className="font-archival-mono mt-1 text-base text-stone">
               <bdi dir="ltr">{copy.demoPhone}</bdi>
@@ -115,17 +120,11 @@ export function CorrespondenceDesk({ locale, copy }: CorrespondenceDeskProps) {
             <div>
               <p className="editorial-kicker">{copy.londonDesk}</p>
               <p className="mt-1.5 text-base text-ink">{copy.londonAddress}</p>
-              <p className="font-archival-mono mt-1 text-xs text-stone">
-                <bdi dir="ltr">51.5229° N, 0.1041° W</bdi>
-              </p>
             </div>
 
             <div>
               <p className="editorial-kicker">{copy.ammanDesk}</p>
               <p className="mt-1.5 text-base text-ink">{copy.ammanAddress}</p>
-              <p className="font-archival-mono mt-1 text-xs text-stone">
-                <bdi dir="ltr">31.9547° N, 35.9242° E</bdi>
-              </p>
             </div>
 
             <p className="text-sm text-stone">{copy.hoursNote}</p>

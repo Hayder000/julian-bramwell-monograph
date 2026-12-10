@@ -90,10 +90,15 @@ test.describe('editorial monograph user flows', () => {
     await page.getByLabel('Context & Timeline').fill('Curatorial lecture invitation for Autumn.');
     await page.getByRole('button', { name: 'Prepare Correspondence Links' }).click();
 
+    const mailtoLink = page.getByRole('link', { name: /Open Email Draft/i });
+    await expect(mailtoLink).toBeVisible();
+    const mailHref = await mailtoLink.getAttribute('href');
+    expect(mailHref).toContain('mailto:studio@bramwell-monograph.example');
+    expect(mailHref).toContain('Salma%20Haddad');
+
     const waLink = page.getByRole('link', { name: /Open WhatsApp Draft/i });
     await expect(waLink).toBeVisible();
     const waHref = await waLink.getAttribute('href');
     expect(waHref).toContain('https://wa.me/962700000000?text=');
-    expect(waHref).toContain('Salma%20Haddad');
   });
 });

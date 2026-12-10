@@ -31,7 +31,7 @@ Bilingual (`en` default LTR / `ar` RTL) architectural monograph and spatial-desi
 - **React `<ViewTransition>` Continuity:** Shared-element morph transitions between the Selected Works Index / Archive and individual Monograph chapters, paired with directional `nav-forward` / `nav-back` route transitions and compositor-only CSS `@supports (animation-timeline: view())` reveals.
 - **Interactive Monograph Plates & Custom SVG Diagrams:** Sticky split-screen plate preview on desktop, tap-toggle inline preview on mobile, and 6 original inline SVG architectural section/plan diagrams alongside 4-stage analytical chapters.
 - **Long-Form Essay & Lecture Reader:** Bilingual articles with pull quotes, reading-time metadata, and bidirectional numbered footnotes (`[1]` to footnote and back, clearing sticky navigation).
-- **Zero-Backend Correspondence Desk:** Client-side `localStorage` draft builder generating pre-formatted `mailto:` and `wa.me/962700000000` drafts with accessible validation and one-click email copying.
+- **Zero-Backend Correspondence Desk:** Client-side `localStorage` draft builder defaulting to pre-formatted `mailto:` email drafts (with optional `wa.me/962700000000` messaging) and one-click email copying.
 - **SEO & Structured Data:** Static `robots.txt`, bilingual `sitemap.xml`, per-route canonical + `hreflang` tags, and Schema.org `Person`, `CreativeWork`, and `Article` JSON-LD.
 
 ---
