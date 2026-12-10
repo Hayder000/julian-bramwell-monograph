@@ -1,16 +1,48 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { JourneyArc } from '@/components/journey/JourneyArc';
+import { getJourneyChapters } from '@/data/repository';
 import { isAppLocale, routing } from '@/i18n/routing';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isAppLocale(locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale: resolvedLocale, namespace: 'pages.journey' });
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
 export default async function JourneyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const resolvedLocale = isAppLocale(locale) ? locale : routing.defaultLocale;
   setRequestLocale(resolvedLocale);
-  const t = await getTranslations({ locale: resolvedLocale, namespace: 'pages.journey' });
+
+  const t = await getTranslations({ locale: resolvedLocale, namespace: 'journey' });
+  const chapters = getJourneyChapters();
 
   return (
-    <section className="mx-auto max-w-[1380px] px-4 py-12 sm:px-8 md:py-20">
-      <h1 className="font-display text-4xl font-medium text-ink sm:text-6xl">{t('title')}</h1>
-      <p className="prose-reading mt-4 max-w-2xl text-stone">{t('description')}</p>
-    </section>
+    <JourneyArc
+      locale={resolvedLocale}
+      chapters={chapters}
+      copy={{
+        kicker: t('kicker'),
+        title: t('title'),
+        description: t('description'),
+        jumpLabel: t('jumpLabel'),
+        typeLabels: {
+          practice: t('typePractice'),
+          exhibition: t('typeExhibition'),
+          teaching: t('typeTeaching'),
+          recognition: t('typeRecognition'),
+        },
+      }}
+    />
   );
 }

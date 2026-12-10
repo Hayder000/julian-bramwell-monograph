@@ -216,10 +216,10 @@ Project7/
 - **Acceptance Criteria:** Shared-element image morph fires cleanly between Works Index / Home Index and Monograph Detail; Prev/Next transitions work in both `ar` (RTL mirrored) and `en`; all 6 monograph routes export statically.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
-### Milestone 5: Journey, Writing & Talks, and Correspondence Pages
-- Build `/[locale]/journey/` with interactive chapter anchor rail (desktop vertical rail + mobile scroll-snap bar), city/era progression across Amman, London, Venice, and Cairo, and compositor scroll reveals.
-- Build `/[locale]/writing/` and `/[locale]/writing/[slug]/` with long-form reading measure, pull quotes, clickable numbered footnotes + return links, and lecture citations.
-- Build `/[locale]/contact/` with Amman & London studio details, direct email copy button (`aria-live` status), Demo Mode notice, and interactive WhatsApp (`wa.me/962700000000`) & Email inquiry composer with >= 16px inputs, validation, and empty/error/ready feedback states.
+### Milestone 5: Journey, Writing & Talks, and Correspondence Pages [DONE]
+- [x] Build `/[locale]/journey/` with interactive chapter anchor rail (desktop vertical rail + mobile scroll-snap bar), city/era progression across Amman, London, Venice, and Cairo, and compositor scroll reveals.
+- [x] Build `/[locale]/writing/` and `/[locale]/writing/[slug]/` with long-form reading measure, pull quotes, clickable numbered footnotes + return links, and lecture citations.
+- [x] Build `/[locale]/contact/` with Amman & London studio details, direct email copy button (`aria-live` status), Demo Mode notice, and interactive WhatsApp (`wa.me/962700000000`) & Email inquiry composer with >= 16px inputs, validation, and empty/error/ready feedback states.
 - **Acceptance Criteria:** All routes render in `ar` and `en`; footnote jumps clear sticky nav (`scroll-margin-top`); form validation/feedback works cleanly via keyboard and touch without iOS input zoom.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
