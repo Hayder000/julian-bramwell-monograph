@@ -60,9 +60,8 @@ export function WritingIndex({ locale, entries, copy }: WritingIndexProps) {
                 <TransitionLink
                   locale={locale}
                   href={`/writing/${entry.slug}`}
-                  prefetch={true}
                   transitionTypes={['nav-forward']}
-                  className="block text-ink transition-colors hover:text-accent"
+                  className="inline-flex min-h-[44px] items-center text-ink transition-colors hover:text-accent"
                 >
                   <h2 className="font-display text-3xl font-medium sm:text-4xl">{content.title}</h2>
                 </TransitionLink>
@@ -76,7 +75,6 @@ export function WritingIndex({ locale, entries, copy }: WritingIndexProps) {
                   <TransitionLink
                     locale={locale}
                     href={`/writing/${entry.slug}`}
-                    prefetch={true}
                     transitionTypes={['nav-forward']}
                     className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                   >

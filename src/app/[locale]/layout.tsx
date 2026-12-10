@@ -13,35 +13,40 @@ import { Footer } from '@/components/layout/Footer';
 import { Masthead } from '@/components/layout/Masthead';
 import { isAppLocale, routing } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
+import { buildLocaleAlternates, buildPersonJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
 import '../globals.css';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
+  preload: false,
 });
 
 const amiri = Amiri({
-  subsets: ['arabic', 'latin'],
+  subsets: ['arabic'],
   weight: ['400', '700'],
   variable: '--font-amiri',
   display: 'swap',
+  preload: false,
 });
 
 const ibmSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-ibm-sans',
   display: 'swap',
+  preload: false,
 });
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-ibm-arabic',
   display: 'swap',
+  preload: false,
 });
 
 const ibmMono = IBM_Plex_Mono({
@@ -49,6 +54,7 @@ const ibmMono = IBM_Plex_Mono({
   weight: ['400', '500'],
   variable: '--font-ibm-mono',
   display: 'swap',
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -59,7 +65,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  interactiveWidget: 'resizes-content',
   themeColor: '#F4F1EA',
 };
 
@@ -73,11 +78,20 @@ export async function generateMetadata({
   const t = await getTranslations({ locale: resolvedLocale, namespace: 'meta' });
 
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: t('defaultTitle'),
       template: `%s | ${t('siteName')}`,
     },
     description: t('defaultDescription'),
+    alternates: buildLocaleAlternates(resolvedLocale, ''),
+    openGraph: {
+      type: 'website',
+      locale: resolvedLocale === 'ar' ? 'ar_JO' : 'en_GB',
+      title: t('defaultTitle'),
+      description: t('defaultDescription'),
+      images: ['/images/hero-studio.jpg'],
+    },
     icons: {
       icon: '/favicon.svg',
     },
@@ -122,6 +136,12 @@ export default async function LocaleLayout({
       )}
     >
       <body className="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(buildPersonJsonLd(locale)),
+          }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Masthead
             locale={locale}

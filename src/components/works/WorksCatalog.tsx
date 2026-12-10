@@ -118,7 +118,6 @@ export function WorksCatalog({ locale, works, copy }: WorksCatalogProps) {
                     <TransitionLink
                       locale={locale}
                       href={`/works/${work.slug}`}
-                      prefetch={true}
                       transitionTypes={['nav-forward']}
                       className="group relative block border border-rule-strong bg-paper-muted/35 p-2.5 sm:p-3"
                     >
@@ -130,7 +129,8 @@ export function WorksCatalog({ locale, works, copy }: WorksCatalogProps) {
                             width={work.coverPlate.width}
                             height={work.coverPlate.height}
                             alt={work.coverPlate.alt[locale]}
-                            loading={index === 0 ? 'eager' : 'lazy'}
+                            loading={index > 1 ? 'lazy' : undefined}
+                            decoding="async"
                             fetchPriority={index === 0 ? 'high' : undefined}
                             className="monograph-plate block aspect-[16/11] w-full object-cover"
                           />
@@ -155,9 +155,8 @@ export function WorksCatalog({ locale, works, copy }: WorksCatalogProps) {
                     <TransitionLink
                       locale={locale}
                       href={`/works/${work.slug}`}
-                      prefetch={true}
                       transitionTypes={['nav-forward']}
-                      className="mt-3 block text-ink transition-colors hover:text-accent"
+                      className="mt-3 inline-flex min-h-[44px] items-center text-ink transition-colors hover:text-accent"
                     >
                       <h2 className="font-display text-3xl font-medium sm:text-5xl">
                         {content.title}
@@ -186,7 +185,6 @@ export function WorksCatalog({ locale, works, copy }: WorksCatalogProps) {
                       <TransitionLink
                         locale={locale}
                         href={`/works/${work.slug}`}
-                        prefetch={true}
                         transitionTypes={['nav-forward']}
                         className="inline-flex min-h-[48px] items-center gap-3 border border-ink px-6 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                       >

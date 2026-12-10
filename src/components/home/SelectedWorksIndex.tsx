@@ -94,9 +94,10 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                         <TransitionLink
                           locale={locale}
                           href={`/works/${work.slug}`}
-                          prefetch={true}
                           transitionTypes={['nav-forward']}
-                          onFocus={() => selectWork(work.slug)}
+                          onFocus={() => {
+                            if (isDesktop) selectWork(work.slug);
+                          }}
                           className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-start text-ink transition-colors hover:text-accent"
                         >
                           <h3 className="font-display text-2xl font-medium sm:text-3xl">
@@ -134,7 +135,6 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                         <TransitionLink
                           locale={locale}
                           href={`/works/${work.slug}`}
-                          prefetch={true}
                           transitionTypes={['nav-forward']}
                           className="block border border-rule-strong bg-paper p-2"
                         >
@@ -144,6 +144,8 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                               width={work.coverPlate.width}
                               height={work.coverPlate.height}
                               alt={work.coverPlate.alt[locale]}
+                              loading="lazy"
+                              decoding="async"
                               className="monograph-plate block aspect-[16/10] w-full object-cover"
                             />
                           </ViewTransition>
@@ -156,7 +158,6 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                           <TransitionLink
                             locale={locale}
                             href={`/works/${work.slug}`}
-                            prefetch={true}
                             transitionTypes={['nav-forward']}
                             className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                           >
@@ -187,7 +188,6 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                 <TransitionLink
                   locale={locale}
                   href={`/works/${activeWork.slug}`}
-                  prefetch={true}
                   transitionTypes={['nav-forward']}
                   className="block overflow-hidden bg-paper-muted"
                 >
@@ -218,7 +218,6 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                     <TransitionLink
                       locale={locale}
                       href={`/works/${activeWork.slug}`}
-                      prefetch={true}
                       transitionTypes={['nav-forward']}
                       className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                     >

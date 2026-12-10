@@ -58,7 +58,6 @@ export function EssayReader({ locale, entry, previous, next, copy }: EssayReader
           <TransitionLink
             locale={locale}
             href="/writing"
-            prefetch={true}
             transitionTypes={['nav-back']}
             className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
           >
@@ -144,7 +143,6 @@ export function EssayReader({ locale, entry, previous, next, copy }: EssayReader
             <TransitionLink
               locale={locale}
               href={`/writing/${previous.slug}`}
-              prefetch={true}
               transitionTypes={['nav-back']}
               className="group flex min-h-[72px] flex-col justify-between border border-rule p-4 transition-colors hover:border-accent"
             >
@@ -164,7 +162,6 @@ export function EssayReader({ locale, entry, previous, next, copy }: EssayReader
             <TransitionLink
               locale={locale}
               href={`/writing/${next.slug}`}
-              prefetch={true}
               transitionTypes={['nav-forward']}
               className="group flex min-h-[72px] flex-col items-end justify-between border border-rule p-4 text-end transition-colors hover:border-accent"
             >

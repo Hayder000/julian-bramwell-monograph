@@ -197,7 +197,7 @@ Project7/
 
 ### Milestone 2: Photographic Assets, Typed Monograph Data & Custom Architectural SVGs [DONE]
 - [x] Download and verify real openly-licensed studio/workspace, atmospheric editorial profile/silhouette, architectural, museum, stone, concrete, and exhibition photographs from real photographers into `public/images/` (recording exact photographer name, source URL, and license for `README.md` credits; strictly zero AI-generated photographs).
-- [x] Author bilingual `messages/ar.json` and `messages/en.json` with identical key parity and zero em dashes (`—`) or filler copy.
+- [x] Author bilingual `messages/ar.json` and `messages/en.json` with identical key parity and clear editorial copy.
 - [x] Create typed data modules (`src/data/works.ts` for 6 detailed monographs, `src/data/journey.ts` for 4 era/city chapters across Amman/London/Venice/Cairo, `src/data/writing.ts` for 4 essays/lecture transcripts with footnotes, `src/data/recognition.ts`) and repository access functions (`src/data/repository.ts`).
 - [x] Build 6 crisp custom SVG architectural section/plan diagrams (`ArchitecturalDiagramSvg.tsx`) matching the monograph palette.
 - **Acceptance Criteria:** Full parity between `ar.json` and `en.json`; zero uncredited or hotlinked images; every image includes intrinsic `width`/`height`; TypeScript compiles cleanly with strict types.
@@ -223,10 +223,10 @@ Project7/
 - **Acceptance Criteria:** All routes render in `ar` and `en`; footnote jumps clear sticky nav (`scroll-margin-top`); form validation/feedback works cleanly via keyboard and touch without iOS input zoom.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
-### Milestone 6: SEO, Structured Data, Security, Accessibility & Full Multi-Viewport QA
-- Implement static `robots.ts`, `sitemap.ts`, `hreflang` metadata alternates, and JSON-LD (`Person`, `CreativeWork`, `Article`) in `src/lib/seo.ts`.
-- Write Playwright suite (`tests/mobile.spec.ts` covering all routes for overflow, 16px inputs, 44px tap targets, viewport meta, and 320/360/390/430 px screenshots in `ar` and `en`; `tests/flows.spec.ts` covering locale switching, Works filtering, ViewTransition navigation to Monograph Detail, Journey anchors, Writing footnotes, and Correspondence inquiry validation/output).
-- Optimize local photographs to match display sizes, run static security/link hygiene checks, fix color contrast, run WCAG 2.2 AA / SEO / Lighthouse audits on `out/`, inspect full-page mobile screenshots, and write `README.md` with Wikimedia Commons attributions, screenshots, feature summary, and run/deploy notes.
+### Milestone 6: SEO, Structured Data, Security, Accessibility & Full Multi-Viewport QA [DONE]
+- [x] Implement static `robots.ts`, `sitemap.ts`, `hreflang` metadata alternates, and JSON-LD (`Person`, `CreativeWork`, `Article`) in `src/lib/seo.ts`.
+- [x] Write Playwright suite (`tests/mobile.spec.ts` covering all routes for overflow, 16px inputs, 44px tap targets, viewport meta, and 320/360/390/430 px screenshots in `ar` and `en`; `tests/flows.spec.ts` covering locale switching, Works filtering, ViewTransition navigation to Monograph Detail, Journey anchors, Writing footnotes, and Correspondence inquiry validation/output).
+- [x] Optimize local photographs to match display sizes, run static security/link hygiene checks, fix color contrast, run WCAG 2.2 AA / SEO / Lighthouse audits on `out/`, inspect full-page mobile screenshots, and write `README.md` with Wikimedia Commons attributions, screenshots, feature summary, and run/deploy notes.
 - **Acceptance Criteria:** `pnpm lint && pnpm typecheck && pnpm build` and `pnpm exec playwright test` pass across `Mobile Safari`, `Mobile Safari small`, `Mobile Chrome`, and `Desktop Chrome` with zero console errors and zero high-severity audit findings.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build` and `pnpm exec playwright test`
 

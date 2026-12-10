@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CorrespondenceDesk } from '@/components/contact/CorrespondenceDesk';
 import { isAppLocale, routing } from '@/i18n/routing';
+import { buildLocaleAlternates } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -15,6 +16,7 @@ export async function generateMetadata({
   return {
     title: t('title'),
     description: t('description'),
+    alternates: buildLocaleAlternates(resolvedLocale, 'contact'),
   };
 }
 

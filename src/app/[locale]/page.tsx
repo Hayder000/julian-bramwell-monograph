@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { buildLocaleAlternates } from '@/lib/seo';
 import { ManifestoBand } from '@/components/home/ManifestoBand';
 import { OpeningHero } from '@/components/home/OpeningHero';
 import { RecognitionLedger } from '@/components/home/RecognitionLedger';
@@ -10,6 +12,22 @@ import {
   getRecognitionLedger,
 } from '@/data/repository';
 import { isAppLocale, routing } from '@/i18n/routing';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isAppLocale(locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale: resolvedLocale, namespace: 'meta' });
+
+  return {
+    title: t('defaultTitle'),
+    description: t('defaultDescription'),
+    alternates: buildLocaleAlternates(resolvedLocale, ''),
+  };
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

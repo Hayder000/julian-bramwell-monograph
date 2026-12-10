@@ -48,7 +48,6 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
           <TransitionLink
             locale={locale}
             href="/works"
-            prefetch={true}
             transitionTypes={['nav-back']}
             className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
           >
@@ -171,6 +170,7 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
                     height={plateOne.height}
                     alt={plateOne.alt[locale]}
                     loading="lazy"
+                    decoding="async"
                     className="monograph-plate block max-h-[620px] w-full object-cover"
                   />
                 </div>
@@ -204,6 +204,7 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
                     height={plateTwo.height}
                     alt={plateTwo.alt[locale]}
                     loading="lazy"
+                    decoding="async"
                     className="monograph-plate block max-h-[580px] w-full object-cover"
                   />
                 </div>
@@ -238,7 +239,6 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
             <TransitionLink
               locale={locale}
               href={`/works/${previous.slug}`}
-              prefetch={true}
               transitionTypes={['nav-back']}
               className="group flex min-h-[72px] flex-col justify-between border border-rule p-4 transition-colors hover:border-accent"
             >
@@ -254,7 +254,6 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
             <TransitionLink
               locale={locale}
               href="/works"
-              prefetch={true}
               transitionTypes={['nav-back']}
               className="group flex min-h-[72px] flex-col justify-between border border-rule p-4 transition-colors hover:border-accent"
             >
@@ -272,7 +271,6 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
             <TransitionLink
               locale={locale}
               href={`/works/${next.slug}`}
-              prefetch={true}
               transitionTypes={['nav-forward']}
               className="group flex min-h-[72px] flex-col items-end justify-between border border-rule p-4 text-end transition-colors hover:border-accent"
             >
@@ -288,7 +286,6 @@ export function MonographDetail({ locale, work, previous, next, copy }: Monograp
             <TransitionLink
               locale={locale}
               href="/works"
-              prefetch={true}
               transitionTypes={['nav-back']}
               className="group flex min-h-[72px] flex-col items-end justify-between border border-rule p-4 text-end transition-colors hover:border-accent"
             >

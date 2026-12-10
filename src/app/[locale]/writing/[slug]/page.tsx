@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { EssayReader } from '@/components/writing/EssayReader';
 import { getAllWritingEntries, getWritingBySlug } from '@/data/repository';
 import { isAppLocale, routing } from '@/i18n/routing';
+import { buildArticleJsonLd, buildLocaleAlternates, serializeJsonLd } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getAllWritingEntries().map((entry) => ({ slug: entry.slug }));
@@ -23,6 +24,7 @@ export async function generateMetadata({
   return {
     title: entry[resolvedLocale].title,
     description: entry[resolvedLocale].deck,
+    alternates: buildLocaleAlternates(resolvedLocale, `writing/${entry.slug}`),
   };
 }
 
@@ -49,21 +51,29 @@ export default async function WritingDetailPage({
   const tWorks = await getTranslations({ locale: resolvedLocale, namespace: 'works' });
 
   return (
-    <EssayReader
-      locale={resolvedLocale}
-      entry={entry}
-      previous={previous}
-      next={next}
-      copy={{
-        backToWriting: tWriting('backToWriting'),
-        kindLabel: entry.kind === 'essay' ? tWriting('kindEssay') : tWriting('kindLecture'),
-        minutesLabel: tWriting('minutesRead', { minutes: entry.readingMinutes }),
-        citationLabel: tWriting('citationLabel'),
-        footnotesHeading: tWriting('footnotesHeading'),
-        returnToText: tWriting('returnToText'),
-        previousWork: tWorks('previousWork'),
-        nextWork: tWorks('nextWork'),
-      }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildArticleJsonLd(entry, resolvedLocale)),
+        }}
+      />
+      <EssayReader
+        locale={resolvedLocale}
+        entry={entry}
+        previous={previous}
+        next={next}
+        copy={{
+          backToWriting: tWriting('backToWriting'),
+          kindLabel: entry.kind === 'essay' ? tWriting('kindEssay') : tWriting('kindLecture'),
+          minutesLabel: tWriting('minutesRead', { minutes: entry.readingMinutes }),
+          citationLabel: tWriting('citationLabel'),
+          footnotesHeading: tWriting('footnotesHeading'),
+          returnToText: tWriting('returnToText'),
+          previousWork: tWorks('previousWork'),
+          nextWork: tWorks('nextWork'),
+        }}
+      />
+    </>
   );
 }

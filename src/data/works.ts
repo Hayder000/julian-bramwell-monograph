@@ -2,8 +2,8 @@ import type { MonographPlate, WorkMonograph } from './types';
 
 export const HERO_STUDIO_PLATE: MonographPlate = {
   src: '/images/hero-studio.jpg',
-  width: 1920,
-  height: 1680,
+  width: 720,
+  height: 630,
   aspect: 'landscape',
   alt: {
     en: 'Hand-built basswood and birch section model of a stepped residential interior resting on a dark studio table.',
@@ -21,8 +21,8 @@ export const HERO_STUDIO_PLATE: MonographPlate = {
 
 export const HERO_SCALE_PLATE: MonographPlate = {
   src: '/images/hero-gallery.jpg',
-  width: 1280,
-  height: 1657,
+  width: 840,
+  height: 1087,
   aspect: 'portrait',
   alt: {
     en: 'Visitors gathered inside a monumental brick-and-steel museum hall illuminated by overhead clerestory skylights.',
@@ -50,8 +50,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'courtyard-axis',
     coverPlate: {
       src: '/images/works/amman-01.jpg',
-      width: 1920,
-      height: 1440,
+      width: 1200,
+      height: 900,
       aspect: 'landscape',
       alt: {
         en: 'Shaded timber pergola and limestone courtyard threshold opening into an archival exhibition room in Jabal Al-Weibdeh, Amman.',
@@ -69,8 +69,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/amman-02.jpg',
-        width: 1920,
-        height: 1440,
+        width: 1200,
+        height: 900,
         aspect: 'landscape',
         alt: {
           en: 'Stepped hand-dressed limestone retaining terraces and external public stair connecting lower archaeological foundations.',
@@ -86,8 +86,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/amman-03.jpg',
-        width: 1280,
-        height: 719,
+        width: 1200,
+        height: 674,
         aspect: 'wide',
         alt: {
           en: 'Load-bearing Ajloun limestone facade and deep recessed iron-barred windows receiving late afternoon sun.',
@@ -158,8 +158,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'clerkenwell-truss',
     coverPlate: {
       src: '/images/works/clerkenwell-01.jpg',
-      width: 1280,
-      height: 1921,
+      width: 1200,
+      height: 1801,
       aspect: 'portrait',
       alt: {
         en: 'Multi-storey glass and bronze archive tower housing bound folios bathed in warm interior reading illumination.',
@@ -177,8 +177,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/clerkenwell-02.jpg',
-        width: 1920,
-        height: 1280,
+        width: 1200,
+        height: 800,
         aspect: 'landscape',
         alt: {
           en: 'Radial timber study desks encircling a tall historic domed reading gallery flooded with clerestory light.',
@@ -195,8 +195,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/clerkenwell-03.jpg',
-        width: 1920,
-        height: 1440,
+        width: 1200,
+        height: 900,
         aspect: 'landscape',
         alt: {
           en: 'Curved English oak and leather-inlaid desk bays with brass reading lamps overlooking perimeter archival bookshelves.',
@@ -268,8 +268,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'venice-baffle',
     coverPlate: {
       src: '/images/works/venice-01.jpg',
-      width: 1280,
-      height: 960,
+      width: 1200,
+      height: 900,
       aspect: 'landscape',
       alt: {
         en: 'Travertine gallery walls and framed architectural studies opening through columns onto a walled Venetian courtyard garden.',
@@ -287,8 +287,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/venice-02.jpg',
-        width: 1269,
-        height: 984,
+        width: 1200,
+        height: 930,
         aspect: 'landscape',
         alt: {
           en: 'Monochrome silver-gelatin architectural photograph showing clean stone wall planes, concrete floor joints, and arched lattice windows.',
@@ -305,8 +305,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/venice-03.jpg',
-        width: 1920,
-        height: 1440,
+        width: 1200,
+        height: 900,
         aspect: 'landscape',
         alt: {
           en: 'Dark lacquered ceiling reflecting filtered canal light through wrought-iron courtyard grilles inside a quiet exhibition hall.',
@@ -378,8 +378,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'cairo-threshold',
     coverPlate: {
       src: '/images/works/cairo-02.jpg',
-      width: 1280,
-      height: 2146,
+      width: 1200,
+      height: 2012,
       aspect: 'portrait',
       alt: {
         en: 'Monumental pointed stone arcade stretching into deep perspective with natural daylight raking along the floor slab.',
@@ -397,8 +397,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/cairo-01.jpg',
-        width: 1280,
-        height: 1707,
+        width: 1200,
+        height: 1600,
         aspect: 'portrait',
         alt: {
           en: 'Carved bronze threshold doors recessed beneath deep muqarnas stonework and pierced gypsum clerestory grilles.',
@@ -415,8 +415,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/cairo-03.jpg',
-        width: 1280,
-        height: 720,
+        width: 1200,
+        height: 675,
         aspect: 'wide',
         alt: {
           en: 'Inscribed cedarwood archival panel above glazed exhibition casework inside a historic Cairo room.',
@@ -487,8 +487,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'shobak-field',
     coverPlate: {
       src: '/images/works/shobak-01.jpg',
-      width: 1667,
-      height: 2500,
+      width: 1200,
+      height: 1800,
       aspect: 'portrait',
       alt: {
         en: 'Successive rough-hewn black basalt diaphragm arches framing crisp overhead sky apertures and ground shadows.',
@@ -505,8 +505,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/shobak-02.jpg',
-        width: 1920,
-        height: 1280,
+        width: 1200,
+        height: 800,
         aspect: 'landscape',
         alt: {
           en: 'Dry-laid dark basalt perimeter wall and stepped terrace entry rising out of desert scrub.',
@@ -522,8 +522,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/shobak-03.jpg',
-        width: 1920,
-        height: 1064,
+        width: 1200,
+        height: 665,
         aspect: 'wide',
         alt: {
           en: 'Monolithic desert limestone enclosure rising directly from arid gravel plain with narrow ventilation slits.',
@@ -593,8 +593,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     diagramId: 'southbank-monolith',
     coverPlate: {
       src: '/images/works/southbank-01.jpg',
-      width: 1920,
-      height: 1440,
+      width: 1200,
+      height: 900,
       aspect: 'landscape',
       alt: {
         en: 'Broad-formed raw concrete stairwell rising toward a luminous frosted glass ceiling inside a minimalist gallery.',
@@ -611,8 +611,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
     sequencePlates: [
       {
         src: '/images/works/southbank-02.jpg',
-        width: 1920,
-        height: 1535,
+        width: 1200,
+        height: 959,
         aspect: 'landscape',
         alt: {
           en: 'Crisp pale stone and concrete staircase edge paired with a recessed patinated bronze handrail.',
@@ -629,8 +629,8 @@ export const WORKS_MONOGRAPHS: WorkMonograph[] = [
       },
       {
         src: '/images/works/southbank-03.jpg',
-        width: 1280,
-        height: 1912,
+        width: 1200,
+        height: 1793,
         aspect: 'portrait',
         alt: {
           en: 'Perforated grey masonry facade filtering light beside a tall gallery aperture with an observer looking outward.',

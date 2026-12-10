@@ -50,7 +50,7 @@ export function Masthead({ locale, labels }: MastheadProps) {
       <header className="sticky top-0 z-40 border-b border-rule-strong bg-paper/95 pt-[env(safe-area-inset-top)] backdrop-blur-xs">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:min-w-[44px] focus:items-center focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
         >
           {labels.skipToContent}
         </a>

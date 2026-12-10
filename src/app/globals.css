@@ -118,35 +118,37 @@ html[lang='ar'] .font-display {
   line-height: 1.35;
 }
 
-.font-archival-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
+@layer components {
+  .font-archival-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
 
-.editorial-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-stone);
-}
+  .editorial-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
 
-html[lang='ar'] .editorial-kicker {
-  font-family: var(--font-sans-ar);
-  font-size: 0.875rem;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
+  html[lang='ar'] .editorial-kicker {
+    font-family: var(--font-sans-ar);
+    font-size: 0.875rem;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
 
-.prose-reading {
-  font-size: 1.0625rem;
-  line-height: 1.68;
-}
+  .prose-reading {
+    font-size: 1.0625rem;
+    line-height: 1.68;
+  }
 
-html[lang='ar'] .prose-reading {
-  font-size: 1.1875rem;
-  line-height: 1.76;
-  letter-spacing: 0;
+  html[lang='ar'] .prose-reading {
+    font-size: 1.1875rem;
+    line-height: 1.76;
+    letter-spacing: 0;
+  }
 }
 
 [dir='rtl'] .rtl-flip {
@@ -178,8 +180,8 @@ html[lang='ar'] .prose-reading {
   @supports (animation-timeline: view()) {
     @keyframes monograph-emerge {
       from {
-        opacity: 0.25;
-        transform: translateY(18px);
+        opacity: 0.94;
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -189,8 +191,8 @@ html[lang='ar'] .prose-reading {
 
     @keyframes plate-settle {
       from {
-        opacity: 0.35;
-        transform: scale(0.985) translateY(16px);
+        opacity: 0.94;
+        transform: scale(0.992) translateY(12px);
       }
       to {
         opacity: 1;
@@ -201,13 +203,13 @@ html[lang='ar'] .prose-reading {
     .reveal-line {
       animation: monograph-emerge linear both;
       animation-timeline: view();
-      animation-range: entry 4% cover 24%;
+      animation-range: entry 0% cover 18%;
     }
 
     .reveal-plate {
       animation: plate-settle linear both;
       animation-timeline: view();
-      animation-range: entry 4% cover 28%;
+      animation-range: entry 0% cover 22%;
     }
   }
 }

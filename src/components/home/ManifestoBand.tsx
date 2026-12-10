@@ -28,6 +28,7 @@ export function ManifestoBand({ locale, plate, copy }: ManifestoBandProps) {
               height={plate.height}
               alt={plate.alt[locale]}
               loading="lazy"
+              decoding="async"
               className="monograph-plate block aspect-[4/5] w-full object-cover"
             />
           </div>
