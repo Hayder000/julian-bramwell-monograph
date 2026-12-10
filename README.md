@@ -2,7 +2,7 @@
 
 Bilingual (`en` default LTR / `ar` RTL) architectural monograph and spatial-design flagship connecting London and Amman through curated architectural works, essays, and exhibition chronologies.
 
-**Live Demo:** Cloudflare Pages static build (`out/`) · URL added once deployed.
+**Live Demo:** [https://bramwell-monograph.pages.dev](https://bramwell-monograph.pages.dev)
 
 > **Demo Mode & Localization Notice:** This repository presents a fictional architectural and cultural-strategy practice (**Julian Bramwell | جوليان برامويل**). All institutional briefs, `studio@bramwell-monograph.example`, and the unassigned Jordanian phone number (`+962 70 000 0000`) run client-side without external submission. Arabic copy should undergo native editorial review before commercial publication.
 
