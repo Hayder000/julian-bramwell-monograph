@@ -203,10 +203,10 @@ Project7/
 - **Acceptance Criteria:** Full parity between `ar.json` and `en.json`; zero uncredited or hotlinked images; every image includes intrinsic `width`/`height`; TypeScript compiles cleanly with strict types.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
-### Milestone 3: Home Page (Broadsheet Opening, Selected Works Index, Manifesto & Ledger)
-- Build `OpeningHero` with live Amman/London `Intl.DateTimeFormat` tabular clock, monumental typography, and priority-loaded architectural vignette plate.
-- Build interactive `SelectedWorksIndex`: desktop hover/focus split preview panel + mobile inline preview & tap parity, numbered rows (`01`–`06`), and React `<ViewTransition name={...} share="morph">` wrapped thumbnail links into `/[locale]/works/[slug]/`.
-- Build `ManifestoBand` (asymmetric statement + custom architectural SVG) and `RecognitionLedger` (1px hairline ledger).
+### Milestone 3: Home Page (Broadsheet Opening, Selected Works Index, Manifesto & Ledger) [DONE]
+- [x] Build `OpeningHero` with live Amman/London `Intl.DateTimeFormat` tabular clock, monumental typography, and priority-loaded architectural vignette plate.
+- [x] Build interactive `SelectedWorksIndex`: desktop hover/focus split preview panel + mobile inline preview & tap parity, numbered rows (`01`–`06`), and React `<ViewTransition name={...} share="morph">` wrapped thumbnail links into `/[locale]/works/[slug]/`.
+- [x] Build `ManifestoBand` (asymmetric statement + custom architectural SVG) and `RecognitionLedger` (1px hairline ledger).
 - **Acceptance Criteria:** Desktop hover/focus preview and mobile tap preview both work; no layout shift (`CLS`), no horizontal overflow at 320px, and zero hover-only traps on touch devices.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 

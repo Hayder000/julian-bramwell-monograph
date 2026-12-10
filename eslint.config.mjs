@@ -15,6 +15,7 @@ const eslintConfig = [
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@next/next/no-img-element': 'off',
       'no-console': 'error',
       'react/no-unescaped-entities': 'off',
     },

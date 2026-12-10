@@ -1,18 +1,85 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ManifestoBand } from '@/components/home/ManifestoBand';
+import { OpeningHero } from '@/components/home/OpeningHero';
+import { RecognitionLedger } from '@/components/home/RecognitionLedger';
+import { SelectedWorksIndex } from '@/components/home/SelectedWorksIndex';
+import {
+  getAllWorks,
+  getHeroScalePlate,
+  getHeroStudioPlate,
+  getRecognitionLedger,
+} from '@/data/repository';
 import { isAppLocale, routing } from '@/i18n/routing';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const resolvedLocale = isAppLocale(locale) ? locale : routing.defaultLocale;
   setRequestLocale(resolvedLocale);
-  const t = await getTranslations({ locale: resolvedLocale, namespace: 'pages.home' });
+
+  const tHome = await getTranslations({ locale: resolvedLocale, namespace: 'home' });
+  const tWorks = await getTranslations({ locale: resolvedLocale, namespace: 'works' });
+
+  const heroPlate = getHeroStudioPlate();
+  const manifestoPlate = getHeroScalePlate();
+  const works = getAllWorks();
+  const recognition = getRecognitionLedger();
 
   return (
-    <section className="mx-auto max-w-[1380px] px-4 py-12 sm:px-8 md:py-20">
-      <h1 className="font-display max-w-4xl text-4xl font-medium tracking-tight text-ink sm:text-6xl">
-        {t('headline')}
-      </h1>
-      <p className="prose-reading mt-6 max-w-2xl text-stone">{t('subline')}</p>
-    </section>
+    <>
+      <OpeningHero
+        locale={resolvedLocale}
+        plate={heroPlate}
+        copy={{
+          roleLine: tHome('roleLine'),
+          headline: tHome('headline'),
+          subline: tHome('subline'),
+          heroPlateLabel: tHome('heroPlateLabel'),
+          primaryAction: tHome('primaryAction'),
+          secondaryAction: tHome('secondaryAction'),
+        }}
+      />
+
+      <SelectedWorksIndex
+        locale={resolvedLocale}
+        works={works}
+        copy={{
+          kicker: tHome('worksIndexKicker'),
+          heading: tHome('worksIndexHeading'),
+          hint: tHome('worksIndexHint'),
+          openMonograph: tHome('openMonograph'),
+          disciplineLabels: {
+            architecture: tWorks('filterArchitecture'),
+            exhibition: tWorks('filterExhibition'),
+            strategy: tWorks('filterStrategy'),
+          },
+        }}
+      />
+
+      <ManifestoBand
+        locale={resolvedLocale}
+        plate={manifestoPlate}
+        copy={{
+          kicker: tHome('manifestoKicker'),
+          heading: tHome('manifestoHeading'),
+          bodyPrimary: tHome('manifestoBodyPrimary'),
+          bodySecondary: tHome('manifestoBodySecondary'),
+          plateLabel: tHome('manifestoPlateLabel'),
+          linkLabel: tHome('manifestoLink'),
+        }}
+      />
+
+      <RecognitionLedger
+        locale={resolvedLocale}
+        entries={recognition}
+        copy={{
+          kicker: tHome('recognitionKicker'),
+          heading: tHome('recognitionHeading'),
+          yearCol: tHome('recognitionYearCol'),
+          titleCol: tHome('recognitionTitleCol'),
+          placeCol: tHome('recognitionPlaceCol'),
+          roleCol: tHome('recognitionRoleCol'),
+        }}
+      />
+    </>
   );
 }
