@@ -195,11 +195,11 @@ Project7/
 - **Acceptance Criteria:** `/ar/` and `/en/` render cleanly with zero console errors, proper `lang`/`dir`, sticky/mobile nav drawer works by keyboard and tap, and static build emits `out/ar/index.html` and `out/en/index.html`.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
-### Milestone 2: Photographic Assets, Typed Monograph Data & Custom Architectural SVGs
-- Download and verify real openly-licensed studio/workspace, atmospheric editorial profile/silhouette, architectural, museum, stone, concrete, and exhibition photographs from real photographers into `public/images/` (recording exact photographer name, source URL, and license for `README.md` credits; strictly zero AI-generated photographs).
-- Author bilingual `messages/ar.json` and `messages/en.json` with identical key parity and zero em dashes (`—`) or filler copy.
-- Create typed data modules (`src/data/works.ts` for 6 detailed monographs, `src/data/journey.ts` for 4 era/city chapters across Amman/London/Venice/Cairo, `src/data/writing.ts` for 4 essays/lecture transcripts with footnotes, `src/data/recognition.ts`) and repository access functions (`src/data/repository.ts`).
-- Build 6 crisp custom SVG architectural section/plan diagrams (`ArchitecturalDiagramSvg.tsx`) matching the monograph palette.
+### Milestone 2: Photographic Assets, Typed Monograph Data & Custom Architectural SVGs [DONE]
+- [x] Download and verify real openly-licensed studio/workspace, atmospheric editorial profile/silhouette, architectural, museum, stone, concrete, and exhibition photographs from real photographers into `public/images/` (recording exact photographer name, source URL, and license for `README.md` credits; strictly zero AI-generated photographs).
+- [x] Author bilingual `messages/ar.json` and `messages/en.json` with identical key parity and zero em dashes (`—`) or filler copy.
+- [x] Create typed data modules (`src/data/works.ts` for 6 detailed monographs, `src/data/journey.ts` for 4 era/city chapters across Amman/London/Venice/Cairo, `src/data/writing.ts` for 4 essays/lecture transcripts with footnotes, `src/data/recognition.ts`) and repository access functions (`src/data/repository.ts`).
+- [x] Build 6 crisp custom SVG architectural section/plan diagrams (`ArchitecturalDiagramSvg.tsx`) matching the monograph palette.
 - **Acceptance Criteria:** Full parity between `ar.json` and `en.json`; zero uncredited or hotlinked images; every image includes intrinsic `width`/`height`; TypeScript compiles cleanly with strict types.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
