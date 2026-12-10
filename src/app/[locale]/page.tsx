@@ -7,7 +7,7 @@ import { RecognitionLedger } from '@/components/home/RecognitionLedger';
 import { SelectedWorksIndex } from '@/components/home/SelectedWorksIndex';
 import {
   getAllWorks,
-  getHeroScalePlate,
+  getHeroPortraitPlate,
   getHeroStudioPlate,
   getRecognitionLedger,
 } from '@/data/repository';
@@ -37,8 +37,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tHome = await getTranslations({ locale: resolvedLocale, namespace: 'home' });
   const tWorks = await getTranslations({ locale: resolvedLocale, namespace: 'works' });
 
-  const heroPlate = getHeroStudioPlate();
-  const manifestoPlate = getHeroScalePlate();
+  const heroPlate = getHeroPortraitPlate();
+  const manifestoPlate = getHeroStudioPlate();
   const works = getAllWorks();
   const recognition = getRecognitionLedger();
 

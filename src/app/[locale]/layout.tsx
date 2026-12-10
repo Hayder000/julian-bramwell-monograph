@@ -148,10 +148,6 @@ export default async function LocaleLayout({
             labels={{
               skipToContent: tNav('skipToContent'),
               siteName: tMeta('siteName'),
-              folioTag: tNav('folioTag'),
-              coordinates: tNav('coordinates'),
-              londonCode: tNav('londonCode'),
-              ammanCode: tNav('ammanCode'),
               home: tNav('home'),
               works: tNav('works'),
               journey: tNav('journey'),

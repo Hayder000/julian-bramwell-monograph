@@ -13,7 +13,6 @@ export type NavItem = {
   key: string;
   href: string;
   label: string;
-  index: string;
 };
 
 type MobileNavDrawerProps = {
@@ -108,12 +107,7 @@ export function MobileNavDrawer({
                           active ? 'text-accent' : 'text-ink hover:text-accent',
                         )}
                       >
-                        <span className="flex items-baseline gap-3">
-                          <span className="font-archival-mono text-xs text-stone">
-                            {item.index}
-                          </span>
-                          <span className="font-display text-2xl font-medium">{item.label}</span>
-                        </span>
+                        <span className="font-display text-2xl font-medium">{item.label}</span>
                         <DirectionalArrow className={active ? 'text-accent' : 'text-stone'} />
                       </TransitionLink>
                     </li>

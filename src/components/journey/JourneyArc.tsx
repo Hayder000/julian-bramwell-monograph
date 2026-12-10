@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { JourneyChapter, JourneyEntryType } from '@/data/types';
+import type { JourneyChapter, JourneyEntryType, MonographPlate } from '@/data/types';
 import type { AppLocale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
 
 type JourneyArcProps = {
   locale: AppLocale;
   chapters: JourneyChapter[];
+  plate: MonographPlate;
   copy: {
     kicker: string;
     title: string;
@@ -17,7 +18,7 @@ type JourneyArcProps = {
   };
 };
 
-export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
+export function JourneyArc({ locale, chapters, plate, copy }: JourneyArcProps) {
   const [activeId, setActiveId] = useState<string>(chapters[0]?.id ?? '');
 
   useEffect(() => {
@@ -43,18 +44,34 @@ export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
 
   return (
     <section className="mx-auto max-w-[1380px] px-4 py-10 sm:px-8 md:py-16">
-      <header className="border-b border-rule-strong pb-8">
-        <p className="editorial-kicker">{copy.kicker}</p>
-        <h1 className="font-display mt-3 max-w-4xl text-4xl font-medium tracking-tight text-ink sm:text-6xl">
-          {copy.title}
-        </h1>
-        <p className="prose-reading mt-4 max-w-2xl text-stone">{copy.description}</p>
+      <header className="grid gap-8 border-b border-rule-strong pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <p className="editorial-kicker text-accent">{copy.kicker}</p>
+          <h1 className="font-display mt-3 max-w-4xl text-4xl font-medium tracking-tight text-ink sm:text-6xl">
+            {copy.title}
+          </h1>
+          <p className="prose-reading mt-4 max-w-2xl text-stone">{copy.description}</p>
+        </div>
+
+        <figure className="lg:col-span-5">
+          <div className="border border-rule-strong bg-paper-muted/35 p-2.5">
+            <img
+              src={plate.src}
+              width={plate.width}
+              height={plate.height}
+              alt={plate.alt[locale]}
+              fetchPriority="high"
+              className="monograph-plate block aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <figcaption className="mt-2.5 text-xs text-stone">{plate.caption[locale]}</figcaption>
+        </figure>
       </header>
 
       {/* Mobile horizontal scroll-snap chapter rail */}
       <nav
         aria-label={copy.jumpLabel}
-        className="sticky top-[6.2rem] z-30 -mx-4 mt-4 border-b border-rule-strong bg-paper/95 px-4 py-2 backdrop-blur-xs sm:-mx-8 sm:px-8 lg:hidden"
+        className="sticky top-[4.2rem] z-30 -mx-4 mt-4 border-b border-rule-strong bg-paper/95 px-4 py-2 backdrop-blur-xs sm:-mx-8 sm:px-8 lg:hidden"
       >
         <div className="flex snap-x gap-2 overflow-x-auto pb-1">
           {chapters.map((chapter) => {
@@ -67,11 +84,10 @@ export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
                 className={cn(
                   'inline-flex min-h-[44px] shrink-0 snap-start items-center gap-2 border px-3.5 text-sm font-medium whitespace-nowrap transition-colors',
                   active
-                    ? 'border-ink bg-ink text-paper'
+                    ? 'border-accent bg-accent text-paper'
                     : 'border-ink/25 bg-paper text-ink hover:border-accent hover:text-accent',
                 )}
               >
-                <span className="font-archival-mono text-xs opacity-75">{chapter.indexCode}</span>
                 <span>{chapter[locale].city}</span>
               </a>
             );
@@ -81,7 +97,7 @@ export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
         {/* Desktop sticky chapter anchor rail */}
-        <aside className="hidden lg:sticky lg:top-32 lg:col-span-4 lg:block">
+        <aside className="hidden lg:sticky lg:top-24 lg:col-span-4 lg:block">
           <p className="editorial-kicker mb-4">{copy.jumpLabel}</p>
           <nav aria-label={copy.jumpLabel}>
             <ul className="divide-y divide-rule border-y border-rule-strong">
@@ -94,20 +110,15 @@ export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
                       href={`#${chapter.id}`}
                       onClick={() => setActiveId(chapter.id)}
                       className={cn(
-                        'flex min-h-[56px] items-center justify-between gap-3 px-3 py-3 transition-colors',
-                        active ? 'bg-paper-muted/70 text-accent' : 'text-ink hover:text-accent',
+                        'flex min-h-[56px] items-center justify-between gap-3 border-s-2 px-3 py-3 transition-colors',
+                        active
+                          ? 'border-accent bg-paper-muted/70 text-accent'
+                          : 'border-transparent text-ink hover:border-ink/25 hover:text-accent',
                       )}
                     >
-                      <div>
-                        <p className="font-display text-2xl font-medium">
-                          {chapter.indexCode}. {localized.city}
-                        </p>
-                        <p className="font-archival-mono mt-0.5 text-xs text-stone">
-                          <bdi dir="ltr">{chapter.period}</bdi>
-                        </p>
-                      </div>
+                      <p className="font-display text-2xl font-medium">{localized.city}</p>
                       <span className="font-archival-mono text-xs text-stone">
-                        <bdi dir="ltr">{chapter.coordinates}</bdi>
+                        <bdi dir="ltr">{chapter.period}</bdi>
                       </span>
                     </a>
                   </li>
@@ -124,20 +135,14 @@ export function JourneyArc({ locale, chapters, copy }: JourneyArcProps) {
               <section
                 key={chapter.id}
                 id={chapter.id}
-                className="scroll-mt-36 py-10 first:pt-0 lg:py-14"
+                className="scroll-mt-28 py-10 first:pt-0 lg:py-14"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-4">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-archival-mono text-sm font-medium text-accent">
-                      {chapter.indexCode}
-                    </span>
-                    <h2 className="font-display text-3xl font-medium text-ink sm:text-4xl">
-                      {localized.city}
-                    </h2>
-                  </div>
+                  <h2 className="font-display text-3xl font-medium text-ink sm:text-4xl">
+                    {localized.city}
+                  </h2>
                   <div className="font-archival-mono text-xs text-stone">
-                    <bdi dir="ltr">{chapter.period}</bdi> ·{' '}
-                    <bdi dir="ltr">{chapter.coordinates}</bdi>
+                    <bdi dir="ltr">{chapter.period}</bdi>
                   </div>
                 </div>
 

@@ -8,8 +8,17 @@ import type {
   WorkMonograph,
   WritingEntry,
 } from './types';
-import { HERO_SCALE_PLATE, HERO_STUDIO_PLATE, WORKS_MONOGRAPHS } from './works';
+import {
+  HERO_PORTRAIT_PLATE,
+  HERO_SCALE_PLATE,
+  HERO_STUDIO_PLATE,
+  WORKS_MONOGRAPHS,
+} from './works';
 import { WRITING_ENTRIES } from './writing';
+
+export function getHeroPortraitPlate(): MonographPlate {
+  return HERO_PORTRAIT_PLATE;
+}
 
 export function getHeroStudioPlate(): MonographPlate {
   return HERO_STUDIO_PLATE;

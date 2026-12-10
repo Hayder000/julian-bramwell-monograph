@@ -46,7 +46,7 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
       <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-8 lg:py-20">
         <div className="flex flex-col gap-3 border-b border-rule pb-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="editorial-kicker">{copy.kicker}</p>
+            <p className="editorial-kicker text-accent">{copy.kicker}</p>
             <h2 className="font-display mt-2 text-3xl font-medium text-ink sm:text-4xl">
               {copy.heading}
             </h2>
@@ -67,8 +67,10 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                     if (isDesktop) selectWork(work.slug);
                   }}
                   className={cn(
-                    'group transition-colors duration-200',
-                    isSelected ? 'bg-paper-muted/45' : 'bg-transparent',
+                    'group border-s-2 transition-colors duration-200',
+                    isSelected
+                      ? 'border-accent bg-paper-muted/55'
+                      : 'border-transparent bg-transparent hover:border-ink/25',
                   )}
                 >
                   <div className="flex flex-col gap-2 px-3 py-4 sm:px-4 sm:py-5">
@@ -153,13 +155,13 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                         <p className="mt-3 text-sm leading-relaxed text-stone">{content.summary}</p>
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                           <span className="font-archival-mono text-xs text-stone">
-                            <bdi dir="ltr">{work.coordinates}</bdi>
+                            <bdi dir="ltr">{work.areaSqm}</bdi> · {work.year}
                           </span>
                           <TransitionLink
                             locale={locale}
                             href={`/works/${work.slug}`}
                             transitionTypes={['nav-forward']}
-                            className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                            className="inline-flex min-h-[44px] items-center gap-2 border border-accent bg-accent px-4 text-sm font-medium text-paper transition-colors hover:border-ink hover:bg-ink"
                           >
                             <span>{copy.openMonograph}</span>
                             <DirectionalArrow />
@@ -174,15 +176,11 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
           </div>
 
           {isDesktop && (
-            <aside className="sticky top-32 lg:col-span-5">
-              <div className="border border-rule-strong bg-paper-muted/35 p-3">
+            <aside className="sticky top-28 lg:col-span-5">
+              <div className="border border-accent/70 bg-paper-muted/35 p-3">
                 <div className="mb-3 flex items-center justify-between border-b border-rule pb-2 text-xs text-stone">
-                  <span className="font-archival-mono font-medium text-accent">
-                    PLATE {activeWork.indexCode}
-                  </span>
-                  <span className="font-archival-mono">
-                    <bdi dir="ltr">{activeWork.coordinates}</bdi>
-                  </span>
+                  <span className="font-medium text-accent">{activeWork[locale].location}</span>
+                  <span className="font-archival-mono">{activeWork.year}</span>
                 </div>
 
                 <TransitionLink
@@ -219,7 +217,7 @@ export function SelectedWorksIndex({ locale, works, copy }: SelectedWorksIndexPr
                       locale={locale}
                       href={`/works/${activeWork.slug}`}
                       transitionTypes={['nav-forward']}
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex min-h-[44px] items-center gap-2 border border-accent bg-accent px-4 text-sm font-medium text-paper transition-colors hover:border-ink hover:bg-ink"
                     >
                       <span>{copy.openMonograph}</span>
                       <DirectionalArrow />

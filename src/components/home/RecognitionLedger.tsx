@@ -16,10 +16,10 @@ type RecognitionLedgerProps = {
 
 export function RecognitionLedger({ locale, entries, copy }: RecognitionLedgerProps) {
   return (
-    <section className="border-b border-rule-strong">
+    <section>
       <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-8 lg:py-20">
         <div className="border-b border-rule pb-6">
-          <p className="editorial-kicker">{copy.kicker}</p>
+          <p className="editorial-kicker text-accent">{copy.kicker}</p>
           <h2 className="font-display mt-2 text-3xl font-medium text-ink sm:text-4xl">
             {copy.heading}
           </h2>

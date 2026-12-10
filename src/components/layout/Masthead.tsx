@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation';
 import { ViewTransition } from 'react';
 import type { AppLocale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
-import { CityClock } from './CityClock';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MobileNavDrawer, type NavItem } from './MobileNavDrawer';
 import { TransitionLink, buildLocalizedHref } from './TransitionLink';
@@ -14,10 +13,6 @@ type MastheadProps = {
   labels: {
     skipToContent: string;
     siteName: string;
-    folioTag: string;
-    coordinates: string;
-    londonCode: string;
-    ammanCode: string;
     home: string;
     works: string;
     journey: string;
@@ -36,11 +31,11 @@ export function Masthead({ locale, labels }: MastheadProps) {
   const pathname = usePathname() || `/${locale}/`;
 
   const navItems: NavItem[] = [
-    { key: 'home', href: '/', label: labels.home, index: '00' },
-    { key: 'works', href: '/works', label: labels.works, index: '01' },
-    { key: 'journey', href: '/journey', label: labels.journey, index: '02' },
-    { key: 'writing', href: '/writing', label: labels.writing, index: '03' },
-    { key: 'contact', href: '/contact', label: labels.contact, index: '04' },
+    { key: 'home', href: '/', label: labels.home },
+    { key: 'works', href: '/works', label: labels.works },
+    { key: 'journey', href: '/journey', label: labels.journey },
+    { key: 'writing', href: '/writing', label: labels.writing },
+    { key: 'contact', href: '/contact', label: labels.contact },
   ];
 
   const desktopLinks = navItems.slice(1);
@@ -55,38 +50,19 @@ export function Masthead({ locale, labels }: MastheadProps) {
           {labels.skipToContent}
         </a>
 
-        <div className="border-b border-rule">
-          <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-8">
-            <span className="editorial-kicker">{labels.folioTag}</span>
-            <div className="flex items-center gap-4">
-              <span className="hidden font-archival-mono text-xs text-stone lg:inline">
-                <bdi dir="ltr">{labels.coordinates}</bdi>
-              </span>
-              <CityClock
-                locale={locale}
-                londonLabel={labels.londonCode}
-                ammanLabel={labels.ammanCode}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-2.5 sm:px-8">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <TransitionLink
             locale={locale}
             href="/"
             className="inline-flex min-h-[44px] items-center gap-3 text-ink transition-colors hover:text-accent"
           >
-            <span
-              aria-hidden="true"
-              className="inline-block size-2.5 border border-ink bg-accent"
-            />
+            <span aria-hidden="true" className="inline-block size-2.5 bg-accent" />
             <span className="font-display text-2xl font-medium tracking-tight sm:text-[1.75rem]">
               {labels.siteName}
             </span>
           </TransitionLink>
 
-          <nav aria-label={labels.menuTitle} className="hidden items-center gap-1 md:flex">
+          <nav aria-label={labels.menuTitle} className="hidden items-center gap-2 md:flex">
             {desktopLinks.map((item) => {
               const target = buildLocalizedHref(locale, item.href);
               const active = pathname.startsWith(target);
@@ -97,16 +73,15 @@ export function Masthead({ locale, labels }: MastheadProps) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative inline-flex min-h-[44px] items-center gap-1.5 px-3 text-sm font-medium transition-colors',
+                    'relative inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium transition-colors',
                     active ? 'text-accent' : 'text-ink hover:text-accent',
                   )}
                 >
-                  <span className="font-archival-mono text-[11px] text-stone">{item.index}</span>
                   <span>{item.label}</span>
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 bottom-1.5 h-[1.5px] bg-accent"
+                      className="absolute inset-x-3.5 bottom-1.5 h-[2px] bg-accent"
                     />
                   )}
                 </TransitionLink>

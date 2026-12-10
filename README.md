@@ -26,7 +26,7 @@ Bilingual (`en` default LTR / `ar` RTL) architectural monograph and spatial-desi
 
 ## Features
 
-- **Editorial Broadsheet Architecture:** Built on archival warm paper (`#F4F1EA`), carbon ink (`#121211`), stone slate (`#58544C`), and Deep Klein Cobalt (`#1B3FD1`) with sharp `0px` plate geometry and hairline rules.
+- **Editorial Broadsheet Architecture:** Built on archival warm paper (`#F4F1EA`), carbon ink (`#121211`), stone slate (`#5C5850`), and vivid Klein Cobalt (`#143CE0`) with sharp `0px` plate geometry and hairline rules.
 - **Bilingual EN/AR & True RTL Adaptation:** English primary route (`/en/`) and Arabic route (`/ar/`) sharing symmetric `hreflang` alternates, logical spacing (`ms-*`/`me-*`/`ps-*`/`pe-*`), mirrored directional arrows, `+12.5%` Arabic typographic scale (`line-height: 1.76`, zero letter-spacing), and `<bdi dir="ltr">` BiDi isolation for coordinates and phone numbers.
 - **React `<ViewTransition>` Continuity:** Shared-element morph transitions between the Selected Works Index / Archive and individual Monograph chapters, paired with directional `nav-forward` / `nav-back` route transitions and compositor-only CSS `@supports (animation-timeline: view())` reveals.
 - **Interactive Monograph Plates & Custom SVG Diagrams:** Sticky split-screen plate preview on desktop, tap-toggle inline preview on mobile, and 6 original inline SVG architectural section/plan diagrams alongside 4-stage analytical chapters.
@@ -91,6 +91,7 @@ All architectural, exhibition, and model photography is stored locally under `pu
 
 | Local File | Photographer | License | Source |
 | --- | --- | --- | --- |
+| `julian-bramwell.jpg` | Foto Sushi | CC0 1.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_(Unsplash).jpg) |
 | `hero-studio.jpg` | 14GTR | CC0 1.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Granby_Four_Streets_terraced_house_section_model_01.jpg) |
 | `hero-gallery.jpg` | chris.rycroft | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turbine_hall_at_the_Tate_Modern_art_gallery.jpg) |
 | `works/amman-01.jpg` | Jean-Pierre Dalbéra | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_Darat_al_Funun_(Amman,_Jordanie)_(38996758462).jpg) |

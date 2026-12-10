@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { JourneyArc } from '@/components/journey/JourneyArc';
-import { getJourneyChapters } from '@/data/repository';
+import { getHeroScalePlate, getJourneyChapters } from '@/data/repository';
 import { isAppLocale, routing } from '@/i18n/routing';
 import { buildLocaleAlternates } from '@/lib/seo';
 
@@ -28,11 +28,13 @@ export default async function JourneyPage({ params }: { params: Promise<{ locale
 
   const t = await getTranslations({ locale: resolvedLocale, namespace: 'journey' });
   const chapters = getJourneyChapters();
+  const plate = getHeroScalePlate();
 
   return (
     <JourneyArc
       locale={resolvedLocale}
       chapters={chapters}
+      plate={plate}
       copy={{
         kicker: t('kicker'),
         title: t('title'),

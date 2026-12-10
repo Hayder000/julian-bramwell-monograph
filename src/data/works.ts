@@ -1,5 +1,23 @@
 import type { MonographPlate, WorkMonograph } from './types';
 
+export const HERO_PORTRAIT_PLATE: MonographPlate = {
+  src: '/images/julian-bramwell.jpg',
+  width: 720,
+  height: 840,
+  aspect: 'portrait',
+  alt: {
+    en: 'Portrait of architect Julian Bramwell wearing dark-rimmed glasses in his studio.',
+    ar: 'صورة شخصية للمعماري جوليان برامويل بنظارة داكنة الإطار في الاستوديو.',
+  },
+  caption: {
+    en: 'Principal Architect · Working between London & Amman',
+    ar: 'المؤسس والمعماري الرئيسي · بين لندن وعمّان',
+  },
+  photographer: 'Foto Sushi',
+  license: 'CC0 1.0',
+  sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_(Unsplash).jpg',
+};
+
 export const HERO_STUDIO_PLATE: MonographPlate = {
   src: '/images/hero-studio.jpg',
   width: 720,
