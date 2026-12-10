@@ -1,0 +1,36 @@
+{
+  "name": "julian-bramwell-monograph",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . && prettier --check \"src/**/*.{ts,tsx,css}\" \"messages/*.json\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"messages/*.json\"",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "clsx": "^2.1.1",
+    "next": "^16.5.1",
+    "next-intl": "^4.17.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.2",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

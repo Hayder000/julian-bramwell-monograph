@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "siteName": "Julian Bramwell",
+    "siteRole": "Architect, Exhibition Designer & Cultural Strategist",
+    "defaultTitle": "Julian Bramwell | Architect, Exhibition Designer & Cultural Strategist",
+    "defaultDescription": "Monograph and index of Julian Bramwell, an independent architect, exhibition designer, and cultural strategist practicing between London and Amman."
+  },
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "folioTag": "MONOGRAPH INDEX · VOL. IV",
+    "coordinates": "LON 51.5229° N · AMM 31.9539° N",
+    "londonCode": "LON",
+    "ammanCode": "AMM",
+    "home": "Index",
+    "works": "Works",
+    "journey": "Journey",
+    "writing": "Writing & Talks",
+    "contact": "Correspondence",
+    "menuOpen": "Menu",
+    "menuClose": "Close menu",
+    "menuTitle": "Navigation Index",
+    "menuSubtitle": "London & Amman Monograph",
+    "switchToOther": "العربية",
+    "switchAriaLabel": "Switch language to Arabic"
+  },
+  "footer": {
+    "practiceHeading": "Practice & Desks",
+    "practiceSummary": "Independent architectural commissions, museum scenography, and cultural strategy across London, Amman, Venice, and Cairo.",
+    "londonLabel": "London Desk",
+    "londonAddress": "14 Sekforde Street, Clerkenwell, London EC1R 0HD",
+    "ammanLabel": "Amman Studio",
+    "ammanAddress": "Al-Ba'ouniyah St, Jabal Al-Weibdeh, Amman 11191",
+    "indexHeading": "Monograph Sections",
+    "correspondenceHeading": "Correspondence",
+    "demoEmail": "studio@bramwell-monograph.example",
+    "demoPhone": "+962 70 000 0000",
+    "demoNotice": "Editorial Portfolio Demo · Unassigned contact details",
+    "attribution": "Made by: Hayderov",
+    "colophon": "Archival Broadsheet Edition · Static Monograph"
+  },
+  "pages": {
+    "home": {
+      "title": "Index",
+      "headline": "Architecture as public memory, held in stone, shadow, and sequence.",
+      "subline": "Selected monographs, exhibition environments, and institutional cultural strategies authored between London and Amman."
+    },
+    "works": {
+      "title": "Works Index",
+      "description": "Architectural commissions, museum exhibitions, and cultural strategy monographs by Julian Bramwell."
+    },
+    "journey": {
+      "title": "Journey",
+      "description": "Biographical trajectory across London, Venice, Cairo, and Amman."
+    },
+    "writing": {
+      "title": "Writing & Talks",
+      "description": "Essays, lectures, and published reflections on spatial memory, curatorial framing, and civic materiality."
+    },
+    "contact": {
+      "title": "Correspondence",
+      "description": "Direct correspondence, studio desks in London and Amman, and speaking or curatorial inquiry composer."
+    }
+  }
+}

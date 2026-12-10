@@ -1,0 +1,35 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js & Build
+/.next/
+/out/
+/build
+
+# Testing & Playwright
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Environment & Secrets (never commit credentials)
+.env
+.env.*
+!.env.example
+cloudflare.txt
+
+# Local kit & workflow tooling (keep local, do not publish)
+.agents/
+GEMINI.md
+INSTALL.md
+playwright.config.example.ts
+tests.mobile.example.ts
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
