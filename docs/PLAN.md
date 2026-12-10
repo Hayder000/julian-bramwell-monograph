@@ -210,9 +210,9 @@ Project7/
 - **Acceptance Criteria:** Desktop hover/focus preview and mobile tap preview both work; no layout shift (`CLS`), no horizontal overflow at 320px, and zero hover-only traps on touch devices.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 
-### Milestone 4: Works Archive, Monograph Detail Pages & React View Transitions
-- Build `/[locale]/works/` with `startTransition` discipline filtering and keyed `<ViewTransition>` list reordering.
-- Build `/[locale]/works/[slug]/` with sticky desktop specification sidebar, custom SVG diagram, 4 analytical chapters (*Context & Constraint*, *Spatial & Creative Direction*, *Material & Process Notes*, *Impact & Outcome*), asymmetrical CSS scroll-driven image sequence, and Previous/Next monograph links using `nav-forward` / `nav-back` `transitionTypes`.
+### Milestone 4: Works Archive, Monograph Detail Pages & React View Transitions [DONE]
+- [x] Build `/[locale]/works/` with `startTransition` discipline filtering and keyed `<ViewTransition>` list reordering.
+- [x] Build `/[locale]/works/[slug]/` with sticky desktop specification sidebar, custom SVG diagram, 4 analytical chapters (*Context & Constraint*, *Spatial & Creative Direction*, *Material & Process Notes*, *Impact & Outcome*), asymmetrical CSS scroll-driven image sequence, and Previous/Next monograph links using `nav-forward` / `nav-back` `transitionTypes`.
 - **Acceptance Criteria:** Shared-element image morph fires cleanly between Works Index / Home Index and Monograph Detail; Prev/Next transitions work in both `ar` (RTL mirrored) and `en`; all 6 monograph routes export statically.
 - **Verification:** `pnpm lint && pnpm typecheck && pnpm build`
 

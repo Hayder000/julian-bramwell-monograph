@@ -74,6 +74,7 @@
     "countLabel": "Showing {count} monographs",
     "emptyState": "No monographs match the selected discipline filter. Reset to All Commissions to inspect the full catalog.",
     "resetFilter": "Show All Commissions",
+    "openMonograph": "Open Monograph",
     "backToIndex": "Back to Works Index",
     "specLocation": "Location",
     "specYear": "Year",
