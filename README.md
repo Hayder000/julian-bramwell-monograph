@@ -2,7 +2,8 @@
 
 Bilingual (`en` default LTR / `ar` RTL) architectural monograph and spatial-design flagship connecting London and Amman through curated architectural works, essays, and exhibition chronologies.
 
-**Live Demo:** [https://bramwell-monograph.pages.dev](https://bramwell-monograph.pages.dev)
+**Live Demo:** [English](https://bramwell-monograph.pages.dev/en/) · [Arabic RTL](https://bramwell-monograph.pages.dev/ar/) _(root `https://bramwell-monograph.pages.dev` defaults to `/en/`)_  
+**Mobile Lighthouse _(Dec 2026)_:** `99` Performance · `100` Accessibility · `100` Best Practices · `100` SEO
 
 > **Demo Mode & Localization Notice:** This repository presents a fictional architectural and cultural-strategy practice (**Julian Bramwell | جوليان برامويل**). All institutional briefs, `studio@bramwell-monograph.example`, and the unassigned Jordanian phone number (`+962 70 000 0000`) run client-side without external submission. Arabic copy should undergo native editorial review before commercial publication.
 
@@ -10,16 +11,16 @@ Bilingual (`en` default LTR / `ar` RTL) architectural monograph and spatial-desi
 
 ## Visual Overview
 
-| English Edition (`/en/`) | Arabic Edition (`/ar/`) |
-| --- | --- |
+| English Edition (`/en/`)                               | Arabic Edition (`/ar/`)                               |
+| ------------------------------------------------------ | ----------------------------------------------------- |
 | ![English Home Overview](docs/screenshots/home-en.png) | ![Arabic Home Overview](docs/screenshots/home-ar.png) |
 
-| Case Study Monograph | Career Journey | Correspondence (RTL) |
-| --- | --- | --- |
+| Case Study Monograph                                   | Career Journey                                         | Correspondence (RTL)                                      |
+| ------------------------------------------------------ | ------------------------------------------------------ | --------------------------------------------------------- |
 | ![Monograph Detail](docs/screenshots/monograph-en.png) | ![Journey Chronology](docs/screenshots/journey-en.png) | ![Arabic Correspondence](docs/screenshots/contact-ar.png) |
 
-| Mobile English (`390px`) | Mobile Arabic RTL (`390px`) |
-| --- | --- |
+| Mobile English (`390px`)                               | Mobile Arabic RTL (`390px`)                            |
+| ------------------------------------------------------ | ------------------------------------------------------ |
 | ![Mobile Home EN](docs/screenshots/mobile-home-en.png) | ![Mobile Home AR](docs/screenshots/mobile-home-ar.png) |
 
 ---
@@ -89,30 +90,36 @@ Target hosts are **Cloudflare Pages** or **Netlify** static hosting on free tier
 
 All architectural, exhibition, and model photography is stored locally under `public/images/` and used under Wikimedia Commons open licenses:
 
-| Local File | Photographer | License | Source |
-| --- | --- | --- | --- |
-| `julian-bramwell.jpg` | Foto Sushi | CC0 1.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_(Unsplash).jpg) |
-| `hero-studio.jpg` | 14GTR | CC0 1.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Granby_Four_Streets_terraced_house_section_model_01.jpg) |
-| `hero-gallery.jpg` | chris.rycroft | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turbine_hall_at_the_Tate_Modern_art_gallery.jpg) |
-| `works/amman-01.jpg` | Jean-Pierre Dalbéra | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_Darat_al_Funun_(Amman,_Jordanie)_(38996758462).jpg) |
-| `works/amman-02.jpg` | Freedom's Falcon | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Darat_Al_Funun_Amman_29.jpg) |
-| `works/amman-03.jpg` | Tarawneh | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Darat_Al_Funun_197.JPG) |
-| `works/clerkenwell-01.jpg` | Txllxt TxllxT | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:London_-_Euston_Road_-_British_Library_1997_by_Colin_St_John_Wilson_-_Behind_the_Smoked_Glass,_The_King%27s_Library_01.jpg) |
-| `works/clerkenwell-02.jpg` | 14GTR | CC0 1.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room_interior,_Nov_2024.jpg) |
-| `works/clerkenwell-03.jpg` | Bobulous | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room,_reading_desk_F1.jpg) |
-| `works/venice-01.jpg` | Silvana Gallio | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palazzo_Querini_Stampalia_-_Giardino_dell%27area_Carlo_Scarpa_-Venezia.jpg) |
-| `works/venice-02.jpg` | Paolo Monti | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1963)_-_BEIC_6337249.jpg) |
-| `works/venice-03.jpg` | Silvana Gallio | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palazzo_Querini_Stampalia_-_Area_Carlo_Scarpa.jpg) |
-| `works/cairo-01.jpg` | Hassan Hamdy wahidy | Public Domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sultan_Hassan_Mosque,_Cairo,_Egypt_12.jpg) |
-| `works/cairo-02.jpg` | Musta14494 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Endless_Arcades_of_the_Ibn_Tulun_Mosque.jpg) |
-| `works/cairo-03.jpg` | Hassan Hamdy wahidy | Public Domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gayer-Anderson_Museum,_Cairo_09.jpg) |
-| `works/shobak-01.jpg` | Bashar Tabbah | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qasr_Azraq.jpg) |
-| `works/shobak-02.jpg` | Bashar Tabbah | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qasr_Azraq_(Outer_View).jpg) |
-| `works/shobak-03.jpg` | Daniel Case | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qasr_Kharana,_Jordan.jpg) |
-| `works/southbank-01.jpg` | Austriantraveler | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bregenz_KUB_interior.jpg) |
-| `works/southbank-02.jpg` | Denkmaldoktor | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Treppe_im_Kolumba_von_Peter_Zumthor.jpg) |
-| `works/southbank-03.jpg` | seier+seier | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kolumba_museum,_peter_zumthor_1997-2007_(3457230236).jpg) |
+| Local File                 | Photographer        | License       | Source                                                                                                                                                                                  |
+| -------------------------- | ------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `julian-bramwell.jpg`      | Foto Sushi          | CC0 1.0       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_(Unsplash).jpg>)                                                                                  |
+| `hero-studio.jpg`          | 14GTR               | CC0 1.0       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Granby_Four_Streets_terraced_house_section_model_01.jpg)                                                                    |
+| `hero-gallery.jpg`         | chris.rycroft       | CC BY 2.0     | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turbine_hall_at_the_Tate_Modern_art_gallery.jpg)                                                                            |
+| `works/amman-01.jpg`       | Jean-Pierre Dalbéra | CC BY 2.0     | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Le_Darat_al_Funun_(Amman,_Jordanie)_(38996758462).jpg>)                                                                    |
+| `works/amman-02.jpg`       | Freedom's Falcon    | CC BY-SA 3.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Darat_Al_Funun_Amman_29.jpg)                                                                                                |
+| `works/amman-03.jpg`       | Tarawneh            | CC BY-SA 3.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Darat_Al_Funun_197.JPG)                                                                                                     |
+| `works/clerkenwell-01.jpg` | Txllxt TxllxT       | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:London_-_Euston_Road_-_British_Library_1997_by_Colin_St_John_Wilson_-_Behind_the_Smoked_Glass,_The_King%27s_Library_01.jpg) |
+| `works/clerkenwell-02.jpg` | 14GTR               | CC0 1.0       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room_interior,_Nov_2024.jpg)                                                                         |
+| `works/clerkenwell-03.jpg` | Bobulous            | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room,_reading_desk_F1.jpg)                                                                           |
+| `works/venice-01.jpg`      | Silvana Gallio      | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palazzo_Querini_Stampalia_-_Giardino_dell%27area_Carlo_Scarpa_-Venezia.jpg)                                                 |
+| `works/venice-02.jpg`      | Paolo Monti         | CC BY-SA 4.0  | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1963)_-_BEIC_6337249.jpg>)                                                    |
+| `works/venice-03.jpg`      | Silvana Gallio      | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palazzo_Querini_Stampalia_-_Area_Carlo_Scarpa.jpg)                                                                          |
+| `works/cairo-01.jpg`       | Hassan Hamdy wahidy | Public Domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sultan_Hassan_Mosque,_Cairo,_Egypt_12.jpg)                                                                                  |
+| `works/cairo-02.jpg`       | Musta14494          | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Endless_Arcades_of_the_Ibn_Tulun_Mosque.jpg)                                                                            |
+| `works/cairo-03.jpg`       | Hassan Hamdy wahidy | Public Domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gayer-Anderson_Museum,_Cairo_09.jpg)                                                                                        |
+| `works/shobak-01.jpg`      | Bashar Tabbah       | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qasr_Azraq.jpg)                                                                                                             |
+| `works/shobak-02.jpg`      | Bashar Tabbah       | CC BY-SA 4.0  | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Qasr_Azraq_(Outer_View).jpg>)                                                                                              |
+| `works/shobak-03.jpg`      | Daniel Case         | CC BY-SA 3.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qasr_Kharana,_Jordan.jpg)                                                                                                   |
+| `works/southbank-01.jpg`   | Austriantraveler    | CC BY-SA 3.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bregenz_KUB_interior.jpg)                                                                                                   |
+| `works/southbank-02.jpg`   | Denkmaldoktor       | CC BY-SA 4.0  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Treppe_im_Kolumba_von_Peter_Zumthor.jpg)                                                                                    |
+| `works/southbank-03.jpg`   | seier+seier         | CC BY 2.0     | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Kolumba_museum,_peter_zumthor_1997-2007_(3457230236).jpg>)                                                                 |
 
 ---
 
-Designed & Developed by **Hayderov** · **المصمم و المطور: حيدروف**
+## Need a Similar Build?
+
+Need a production EN/AR RTL web app, fast Next.js or Astro rebuild, or custom SaaS dashboard?
+
+- **Portfolio & Case Studies:** [hayder000.com](https://hayder000.com)
+- **Direct Email:** [hello@hayder000.com](mailto:hello@hayder000.com)
+- **Built by:** Hayder Abu AlHummos (`Hayder000`)
